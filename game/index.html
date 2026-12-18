@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — a lantern-lit card duel</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<canvas id="embers" aria-hidden="true"></canvas>
+
+<main id="table" aria-label="Emberfall Duel card table">
+  <!-- Opponent row: hand backs, portrait, life and embers -->
+  <section id="enemy-row" class="hero-row">
+    <div id="enemy-hand" class="hand-backs" aria-label="The Ash Warden's hand"></div>
+    <div id="enemy-hero" class="hero-card" data-hero="enemy"></div>
+    <div class="hero-meta" id="enemy-meta"></div>
+  </section>
+
+  <div id="intent" role="status"></div>
+
+  <!-- The three lanes -->
+  <section id="board" aria-label="Battle lanes">
+    <div id="enemy-board" class="lane-row"></div>
+    <div id="lane-divider"><span>LANE 1</span><span>LANE 2</span><span>LANE 3</span></div>
+    <div id="player-board" class="lane-row"></div>
+  </section>
+
+  <!-- Player row -->
+  <section id="player-row" class="hero-row">
+    <div id="player-hero" class="hero-card" data-hero="player"></div>
+    <div class="hero-meta" id="player-meta"></div>
+    <div id="controls">
+      <button id="end-turn" type="button">End Turn ⏎</button>
+      <button id="help-btn" type="button">How to play (H)</button>
+      <button id="mute-btn" type="button">Sound: on (M)</button>
+    </div>
+  </section>
+
+  <section id="player-hand" aria-label="Your hand"></section>
+  <div id="hint" role="status">Pick a card, then a lane.</div>
+  <aside id="log" aria-label="Battle log"></aside>
+  <div id="scorebar"></div>
+</main>
+
+<!-- Title screen -->
+<div id="title-screen" class="overlay">
+  <div class="title-panel">
+    <div class="title-glyphs" id="title-glyphs"></div>
+    <h1>EMBERFALL<br>DUEL</h1>
+    <p class="tagline">Five elements. Three lanes. One lantern against the Ash Warden.</p>
+    <div class="title-cards" id="title-cards"></div>
+    <button id="start-btn" type="button">⚔&nbsp; Start the duel</button>
+    <button id="title-help-btn" type="button" class="ghost">How to play</button>
+    <p class="keys">Mouse or keys 1–8 pick a card · Enter ends your turn · H help · M mute</p>
+  </div>
+</div>
+
+<!-- Help -->
+<div id="help-screen" class="overlay hidden">
+  <div class="help-panel">
+    <h2>How to play</h2>
+    <ul>
+      <li><b>Goal:</b> bring the Ash Warden from 30 life to 0 before your lantern dies.</li>
+      <li><b>Embers:</b> you gain one more ember crystal each round (up to 8) and they refill every turn. Cards cost embers — the number in the top-left gem.</li>
+      <li><b>Lanes:</b> creatures fight in one of three lanes. Click a card in hand, then a glowing lane. Click a ready creature, then an enemy creature or the Warden to attack.</li>
+      <li><b>Harmony:</b> friendly neighbours of the same element each gain <b>+1 attack</b> — the little “+1” badge. Build pairs, break the Warden's.</li>
+      <li><b>Keywords:</b> SWIFT attacks at once · GUARD must be attacked first · ECHO draws · BLOOM heals you · SPARK burns the enemy hero · DRAIN heals you for its damage.</li>
+      <li><b>Read the Warden:</b> its intent banner telegraphs its biggest play next turn. Freeze it, guard the lane, or race it.</li>
+      <li><b>Keys:</b> 1–8 select a card, Q/W/E choose a lane, Enter ends the turn, Esc cancels, H help, M mute, R new duel.</li>
+    </ul>
+    <button id="help-close" type="button">Back to the table</button>
+  </div>
+</div>
+
+<!-- Win / loss -->
+<div id="end-screen" class="overlay hidden">
+  <div class="end-panel">
+    <div id="end-glyph"></div>
+    <h2 id="end-title">Victory</h2>
+    <p id="end-text"></p>
+    <p id="end-score"></p>
+    <button id="again-btn" type="button">Duel again (R)</button>
+  </div>
+</div>
+
+<div id="floaters" aria-hidden="true"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
